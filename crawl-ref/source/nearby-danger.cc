@@ -147,15 +147,13 @@ static void _announce_monsters(string announcement, vector<coord_def> &visible,
                                bool none_visible)
 {
     mprf(MSGCH_WARN, "%s!%s", announcement.c_str(),
-         none_visible && !you.gave_invis_clear_prompt
+         none_visible
 #ifdef USE_TILE_WEB
             ? " (Press *t to temporarily disregard this.)"
 #else
             ? " (Press Ctrl+T to temporarily disregard this.)"
 #endif
             : "");
-    if (none_visible)
-        you.gave_invis_clear_prompt = true;
 
     if (Options.use_animations & UA_MONSTER_IN_SIGHT)
     {
@@ -359,7 +357,9 @@ static void _monster_threat_values(double *general, double *highest,
             continue;
 
         const int xp = exp_value(**mi);
-        const double log_xp = log((double)xp);
+        const double log_xp = xp == 0 ? 0
+                              : xp == 1 ? 0.25 // Arbitrarily less than log(2), but > 0
+                              : log((double)xp);
         sum += log_xp;
         if (xp > highest_xp)
         {

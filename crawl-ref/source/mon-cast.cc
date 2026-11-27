@@ -7863,6 +7863,9 @@ void mons_cast(monster* mons, bolt pbolt, spell_type spell_cast,
     default:
         break;
 
+    case SPELL_CANTRIP:
+        return;
+
     case SPELL_WATERSTRIKE:
     {
         pbolt.flavour    = BEAM_WATER;
@@ -9751,6 +9754,9 @@ ai_action::goodness monster_spell_goodness(monster* mon, spell_type spell)
     case SPELL_BATTLESPHERE:
         return ai_action::good_or_bad((!mon->friendly() || mon->get_foe())
                                       && !find_battlesphere(mon));
+
+    case SPELL_LAUNCH_SPORANGIUM:
+        return ai_action::good_or_bad(foe != nullptr);
 
     case SPELL_INJURY_BOND:
         for (monster_near_iterator mi(mon, LOS_NO_TRANS); mi; ++mi)
